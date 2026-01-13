@@ -1,156 +1,66 @@
-# 🧪 Prueba Técnica – Evaluación de Empleabilidad  
-**Stack:** TypeScript + Next.js 15  
-**API:** Rick and Morty (https://rickandmortyapi.com)  
-**Modalidad:** Individual  
-**Duración sugerida:** 6 a 8 horas  
+# Rick and Morty App - Employability Assessment
+
+This project is a refactored version of a legacy Rick and Morty character viewer, developed as part of an employability assessment. The main focus of this work was to improve code quality, architecture, and maintainability by applying professional development standards in Next.js and TypeScript.
+
+## Problems Detected in the Original Code
+
+Upon initial analysis, the following critical issues were identified:
+
+1.  **Architecture & Structure:**
+    *   **Logic Coupling:** Business logic (filtering, stats calculation) was tightly coupled within UI components, hindering reusability and testing.
+    *   **Inconsistent Styling:** A mixture of Bootstrap, inline styles, and manual CSS led to a fragmented UI.
+    *   **Lack of Services:** Data fetching was performed directly inside components using manual `fetch` calls without proper error handling or centralization.
+
+2.  **TypeScript & Type Safety:**
+    *   **Use of `any`:** Widespread use of the `any` type, which disabled TypeScript's core safety features.
+    *   **Missing Interfaces:** Lack of clear definitions for API responses and character data.
+    *   **Dependency Conflicts:** Version mismatches between React and its corresponding Type definitions.
+
+3.  **Data Flow & State Management:**
+    *   **Fragmented States:** Redundant state variables were used to track filtered data vs. raw data, leading to potential sync issues.
+    *   **Improper Error Handling:** Lack of user-friendly error boundaries and loading states.
+    *   **Missing Optimization:** Standard HTML `<img>` tags were used instead of the optimized `next/image` component.
+
+## Technical Decisions & Refactoring
+
+To address the issues above, the following professional standards were implemented:
+
+*   **Modular Architecture:**
+    *   Created a `services/` layer to centralize API interactions.
+    *   Established a `utils/` folder for pure logic (stats, formatting, filtering).
+    *   Developed a shared `components/` directory for reusable UI elements (Card, BackButton).
+
+*   **Standardized Styling (CSS Modules & Styled Components):**
+    *   Refactored the Dashboard to use **CSS Modules** for better scoping and encapsulation.
+    *   Integrated **Styled Components** for global UI elements to maintain a consistent theme.
+    *   Implemented a unified design system with a professional gradient theme.
+
+*   **Strict Typing:**
+    *   Removed `any` in critical areas and defined clear `Character` and `Stats` interfaces.
+    *   Enhanced service functions with explicit return types for better developer experience (DX).
+
+*   **Performance & UX Improvements:**
+    *   Used `useMemo` to optimize expensive calculations (like statistics and filtering).
+    *   Implemented a global `BackButton` with conditional rendering for better navigation.
+    *   Refactored the Login/Register flow with a modern, responsive UI.
+
+## Justification of Changes
+
+*   **Separation of Concerns:** By moving logic to `utils` and `services`, components are now purely "representational," making them easier to read and maintain.
+*   **Scalability:** The centralized API service allows for easy extension (e.g., adding pagination or new endpoints) without modifying UI components.
+*   **Robustness:** TypeScript interfaces ensure that data errors are caught at compile-time rather than runtime.
+*   **Efficiency:** Optimization of re-renders and logic execution ensures a snappy user experience.
+
+## 🔮 Future Improvements
+
+Beyond the current scope, the following enhancements are proposed:
+
+1.  **Next.js Image Optimization:** Replace all native `<img>` tags with `<Image />` to benefit from automatic resizing and lazy loading.
+2.  **Advanced Pagination:** Implement server-side or infinite scrolling to handle the full Rick and Morty character catalog.
+3.  **Unified Styling:** Migrate the entire project to a single styling solution (e.g., exclusively CSS Modules or Tailwind CSS) for bundle optimization.
+4.  **Unit Testing:** Implement Jest or Vitest for the `utils` functions and Cypress/Playwright for E2E testing of the Auth and Dashboard flows.
+5.  **Global State Management:** Consider using Context API or Zustand for user session management as the app grows.
 
 ---
-
-## 📌 Contexto
-
-Has sido incorporado/a a un equipo de desarrollo que mantiene una aplicación web construida con **Next.js 15 y TypeScript**.  
-La aplicación consume datos públicos de la **API de Rick and Morty** para mostrar información de personajes.
-
-El proyecto **funciona de forma parcial**, pero presenta múltiples problemas reales que suelen encontrarse en proyectos existentes:
-
-- Errores de lógica
-- Tipado deficiente o inexistente
-- Mala organización de carpetas
-- Mezcla de responsabilidades
-- Uso incorrecto de datos de la API
-- Falta de manejo de estados (loading / error)
-
-Este ejercicio **NO consiste en crear una app desde cero**, sino en **analizar, corregir y mejorar código existente**, tal como ocurre en un entorno laboral real.
-
----
-
-## 🎯 Objetivo del Ejercicio
-
-Evaluar tu capacidad para:
-
-- Leer y comprender código ajeno
-- Identificar errores reales
-- Tomar decisiones técnicas justificadas
-- Refactorizar con criterio profesional
-- Usar TypeScript correctamente
-- Organizar un proyecto Next.js de forma mantenible
-
----
-
-## 🛠️ Tu Tarea
-
-Debes trabajar sobre este repositorio y:
-
-### 1️⃣ Análisis
-- Revisar el proyecto existente
-- Identificar problemas de:
-  - Lógica
-  - Tipado
-  - Arquitectura
-  - Buenas prácticas
-
-### 2️⃣ Corrección y Refactorización
-- Corregir errores de ejecución y renderizado
-- Refactorizar el código para mejorar:
-  - Legibilidad
-  - Mantenibilidad
-  - Separación de responsabilidades
-
-### 3️⃣ TypeScript
-- Eliminar el uso innecesario de `any`
-- Definir interfaces o tipos para:
-  - Respuestas de la API
-  - Props de componentes
-  - Funciones y helpers
-- Garantizar que el proyecto compile **sin errores de TypeScript**
-
-### 4️⃣ Consumo de API
-- Consumir la API de Rick and Morty de forma correcta
-- Centralizar el consumo en un servicio
-- Manejar adecuadamente:
-  - Estados de carga
-  - Errores
-  - Datos vacíos
-
----
-
-## 🌐 Alcance Funcional Mínimo
-
-La aplicación debe, como mínimo:
-
-- Mostrar una lista de personajes
-- Renderizar por personaje:
-  - Nombre
-  - Imagen
-  - Especie
-  - Estado
-- Funcionar sin errores de consola
-- Compilar correctamente con TypeScript
-
-> 🔹 La navegación a detalle de personaje es **opcional**, pero será valorada positivamente.
-
----
-
-## 📂 Reglas Importantes
-
-### 🚫 NO está permitido
-- Reescribir el proyecto desde cero
-- Eliminar funcionalidades existentes sin justificación
-- Ignorar TypeScript o desactivar validaciones
-- Dejar errores o warnings de compilación
-- Copiar soluciones externas sin comprenderlas
-
-### ✅ SÍ está permitido
-- Reorganizar carpetas
-- Crear nuevos archivos (services, types, components, etc.)
-- Mejorar la estructura del proyecto
-- Agregar manejo de errores y estados
-- Tomar decisiones técnicas propias (siempre que estén justificadas)
-
----
-
-## 📦 Entregables
-
-Debes entregar:
-
-### 1️⃣ Código
-- Repositorio con el proyecto corregido y refactorizado
-- El proyecto debe:
-  - Ejecutar correctamente
-  - Compilar sin errores
-  - Mantener una estructura clara
-
-### 2️⃣ README (obligatorio)
-Agrega o completa este README con una sección donde expliques:
-
-- Principales problemas encontrados
-- Decisiones técnicas tomadas
-- Qué mejorarías si tuvieras más tiempo
-- Dificultades enfrentadas (si las hubo)
-
----
-
-## 🧠 Criterios de Evaluación
-
-Serás evaluado/a en aspectos como:
-
-- Comprensión del código existente
-- Uso correcto de TypeScript
-- Arquitectura del proyecto
-- Manejo de lógica y estados
-- Calidad y claridad del código
-- Mentalidad profesional y comunicación técnica
-
-> ⚠️ No se evalúa “qué tan bonito se ve”, sino **qué tan mantenible y profesional es el código**.
-
----
-
-## 💬 Nota Final
-
-Este ejercicio simula una situación real de trabajo.  
-No se espera perfección, sino **criterio, claridad y capacidad de mejora**.
-
-Piensa siempre:
-> *“¿Cómo dejaría este proyecto para que otro desarrollador pueda continuarlo sin problemas?”*
-
-Éxitos 🚀
+**Author:** Andrés Severino Isaza
+**Context:** Riwi Employability Assessment 

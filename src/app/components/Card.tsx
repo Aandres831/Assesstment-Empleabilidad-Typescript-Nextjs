@@ -9,7 +9,8 @@ interface CardProps {
 }
 
 const CardContainer = styled.div`
-  width: 300px;
+  width: 100%;
+  max-width: 300px;
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
   background-color: #ffffff;

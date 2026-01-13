@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import styles from '../auth.module.css';
 
 interface LoginForm {
   email: string;
@@ -26,7 +28,6 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
 
-    // Simulación de validación básica
     if (!form.email || !form.password) {
       setError('Todos los campos son obligatorios');
       return;
@@ -36,40 +37,47 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-sm space-y-4 border p-6 rounded"
-      >
-        <h1 className="text-xl font-semibold">Iniciar sesión</h1>
+    <main className={styles.container}>
+      <div className={styles.card}>
+        <h1 className={styles.title}>Iniciar Sesión</h1>
 
-        {error && <p className="text-sm text-red-500">{error}</p>}
+        {error && <div className={styles.error}>{error}</div>}
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Correo electrónico"
-          value={form.email}
-          onChange={handleChange}
-          className="w-full border px-3 py-2 rounded"
-        />
+        <form onSubmit={handleSubmit} className={styles.form}>
+          <div className={styles.inputGroup}>
+            <input
+              type="email"
+              name="email"
+              placeholder="Correo electrónico"
+              value={form.email}
+              onChange={handleChange}
+              className={styles.input}
+            />
+          </div>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Contraseña"
-          value={form.password}
-          onChange={handleChange}
-          className="w-full border px-3 py-2 rounded"
-        />
+          <div className={styles.inputGroup}>
+            <input
+              type="password"
+              name="password"
+              placeholder="Contraseña"
+              value={form.password}
+              onChange={handleChange}
+              className={styles.input}
+            />
+          </div>
 
-        <button
-          type="submit"
-          className="w-full bg-black text-white py-2 rounded"
-        >
-          Ingresar
-        </button>
-      </form>
+          <button type="submit" className={styles.button}>
+            Ingresar
+          </button>
+        </form>
+
+        <div className={styles.linkContainer}>
+          ¿No tienes una cuenta?{' '}
+          <Link href="/register" className={styles.link}>
+            Regístrate
+          </Link>
+        </div>
+      </div>
     </main>
   );
 }

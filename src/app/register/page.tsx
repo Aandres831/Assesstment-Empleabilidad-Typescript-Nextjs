@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import styles from '../auth.module.css';
 
 interface RegisterForm {
   name: string;
@@ -49,58 +51,69 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-sm space-y-4 border p-6 rounded"
-      >
-        <h1 className="text-xl font-semibold">Registro</h1>
+    <main className={styles.container}>
+      <div className={styles.card}>
+        <h1 className={styles.title}>Crear Cuenta</h1>
 
-        {error && <p className="text-sm text-red-500">{error}</p>}
+        {error && <div className={styles.error}>{error}</div>}
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Nombre completo"
-          value={form.name}
-          onChange={handleChange}
-          className="w-full border px-3 py-2 rounded"
-        />
+        <form onSubmit={handleSubmit} className={styles.form}>
+          <div className={styles.inputGroup}>
+            <input
+              type="text"
+              name="name"
+              placeholder="Nombre completo"
+              value={form.name}
+              onChange={handleChange}
+              className={styles.input}
+            />
+          </div>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Correo electrónico"
-          value={form.email}
-          onChange={handleChange}
-          className="w-full border px-3 py-2 rounded"
-        />
+          <div className={styles.inputGroup}>
+            <input
+              type="email"
+              name="email"
+              placeholder="Correo electrónico"
+              value={form.email}
+              onChange={handleChange}
+              className={styles.input}
+            />
+          </div>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Contraseña"
-          value={form.password}
-          onChange={handleChange}
-          className="w-full border px-3 py-2 rounded"
-        />
+          <div className={styles.inputGroup}>
+            <input
+              type="password"
+              name="password"
+              placeholder="Contraseña"
+              value={form.password}
+              onChange={handleChange}
+              className={styles.input}
+            />
+          </div>
 
-        <input
-          type="password"
-          name="confirmPassword"
-          placeholder="Confirmar contraseña"
-          value={form.confirmPassword}
-          onChange={handleChange}
-          className="w-full border px-3 py-2 rounded"
-        />
+          <div className={styles.inputGroup}>
+            <input
+              type="password"
+              name="confirmPassword"
+              placeholder="Confirmar contraseña"
+              value={form.confirmPassword}
+              onChange={handleChange}
+              className={styles.input}
+            />
+          </div>
 
-        <button
-          type="submit"
-          className="w-full bg-black text-white py-2 rounded"
-        >
-          Registrarse
-        </button>
-      </form>
+          <button type="submit" className={styles.button}>
+            Registrarse
+          </button>
+        </form>
+
+        <div className={styles.linkContainer}>
+          ¿Ya tienes una cuenta?{' '}
+          <Link href="/login" className={styles.link}>
+            Inicia sesión
+          </Link>
+        </div>
+      </div>
     </main>
   );
 }
